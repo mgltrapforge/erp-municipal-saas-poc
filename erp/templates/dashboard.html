@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="app-shell">
+  <aside class="sidebar">
+    <h2>ERP SaaS</h2>
+    <div class="user">{{ user.name }}<br><small>{{ user.role }}</small></div>
+    <button onclick="openTab('home','Painel')">Painel</button>
+    <button onclick="openTab('people','Cadastro Único - Pessoas')">Pessoas</button>
+    <button onclick="openTab('laws','Leis')">Leis</button>
+    <button onclick="openTab('cost-centers','Centros de Custo')">Centros de Custo</button>
+    <button onclick="openTab('products','Produtos')">Produtos</button>
+    <button onclick="openTab('taxes','Tributos')">Tributos</button>
+    <button onclick="openTab('lgpd-terms','LGPD - Termos')">Termos LGPD</button>
+    <button onclick="openTab('data-inventory','LGPD - Inventário')">Inventário Dados</button>
+    <button onclick="openTab('certificates','Certificados A1')">Certificados A1</button>
+    <button onclick="openTab('documents','GED')">GED/OCR</button>
+    <button onclick="openTab('workflow','Workflow BPMN')">Workflow</button>
+    <button onclick="openTab('budget','Planejamento')">Planejamento</button>
+    <button onclick="openTab('hr','RH')">RH</button>
+    <button onclick="openTab('health','Saúde')">Saúde</button>
+    <button onclick="openTab('education','Educação')">Educação</button>
+    <button onclick="openTab('tax-assessment','Arrecadação')">Arrecadação</button>
+    <button onclick="openTab('audit','Auditoria')">Auditoria</button>
+    <button onclick="openTab('access','Acessos')">Acessos</button>
+    <a class="logout" href="{{ url_for('main.logout') }}">Sair</a>
+  </aside>
+  <main class="content">
+    <header>
+      <div>
+        <h1>Prova de Conceito Municipal</h1>
+        <p>Sistema web multiusuário, multi-janela e orientado a módulos.</p>
+      </div>
+      <span class="badge">SaaS POC</span>
+    </header>
+    <nav id="tabs" class="tabs"></nav>
+    <section id="workspace" class="workspace"></section>
+  </main>
+</div>
+<script>
+window.CURRENT_USER = {{ user|tojson }};
+</script>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+{% endblock %}

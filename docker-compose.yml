@@ -1,0 +1,11 @@
+services:
+  erp:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      SECRET_KEY: "troque_esta_chave"
+      DATABASE_URL: "sqlite:///erp_poc.db"
+      FLASK_ENV: "production"
+    volumes:
+      - ./uploads:/app/uploads
